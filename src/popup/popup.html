@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Tab Manager</h1>
+      <button id="btn-apply" class="btn btn-secondary" title="Apply rules to all open tabs">
+        Apply All
+      </button>
+    </header>
+
+    <div class="settings-bar">
+      <div class="setting-item">
+        <span class="setting-label">Auto-collapse inactive groups</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-auto-collapse" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <form id="rule-form" class="rule-form">
+      <div class="form-row">
+        <input
+          type="text"
+          id="input-pattern"
+          placeholder="URL pattern (e.g. gitlab.com)"
+          required
+        />
+        <select id="select-match-type">
+          <option value="domain">Domain</option>
+          <option value="contains">Contains</option>
+          <option value="regex">Regex</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <input
+          type="text"
+          id="input-group-name"
+          placeholder="Group name (e.g. GitLab)"
+          required
+        />
+        <select id="select-color">
+          <option value="grey">Grey</option>
+          <option value="blue" selected>Blue</option>
+          <option value="red">Red</option>
+          <option value="yellow">Yellow</option>
+          <option value="green">Green</option>
+          <option value="pink">Pink</option>
+          <option value="purple">Purple</option>
+          <option value="cyan">Cyan</option>
+          <option value="orange">Orange</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="btn-submit">
+          Add Rule
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-cancel" hidden>
+          Cancel
+        </button>
+      </div>
+    </form>
+
+    <ul id="rules-list" class="rules-list"></ul>
+
+    <p id="empty-state" class="empty-state" hidden>
+      No rules yet. Add one above to start grouping tabs automatically.
+    </p>
+
+    <div class="group-actions">
+      <span class="group-actions-label">Active Group</span>
+      <div class="group-actions-buttons">
+        <button id="btn-close-right" class="btn btn-danger-outline" title="Close tabs to the right within the active group">
+          Close Right
+        </button>
+        <button id="btn-close-others" class="btn btn-danger-outline" title="Close other tabs within the active group">
+          Close Others
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
